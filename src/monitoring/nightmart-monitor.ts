@@ -597,9 +597,28 @@ export async function collectNightMartObservations(
           ['--prefix', 'backend', 'run', 'dev'],
           { cwd: config.target_repo, env: dbEnv, stdio: 'ignore', shell: process.platform === 'win32' },
         );
+        mkdirSync(pwDir, { recursive: true });
+        const viteCfgPath = join(pwDir, 'nightmart-monitor.vite.config.mjs');
+        writeFileSync(
+          viteCfgPath,
+          [
+            `export default {`,
+            `  root: ${JSON.stringify(join(config.target_repo, 'frontend'))},`,
+            `  envDir: ${JSON.stringify(config.target_repo)},`,
+            `  esbuild: { jsx: 'automatic' },`,
+            `  server: {`,
+            `    port: ${config.isolated_frontend_port},`,
+            `    strictPort: true,`,
+            `    proxy: { '/api': { target: ${JSON.stringify(backendUrl)}, changeOrigin: true } },`,
+            `  },`,
+            `};`,
+            ``,
+          ].join('\n'),
+          'utf8',
+        );
         frontendProc = spawn(
           process.platform === 'win32' ? 'npm.cmd' : 'npm',
-          ['--prefix', 'frontend', 'run', 'dev', '--', '--port', String(config.isolated_frontend_port), '--strictPort'],
+          ['--prefix', 'frontend', 'run', 'dev', '--', '--config', viteCfgPath, '--port', String(config.isolated_frontend_port), '--strictPort'],
           {
             cwd: config.target_repo,
             env: { ...env, VITE_API_BASE_URL: `${backendUrl}/api` },
@@ -607,11 +626,12 @@ export async function collectNightMartObservations(
             shell: process.platform === 'win32',
           },
         );
-        const [bOk, fOk] = await Promise.all([
+        const [bOk, fOk, pOk] = await Promise.all([
           waitForHttp(`${backendUrl}/api/health`, 45_000, fetchImpl),
           waitForHttp(baseUrl, 45_000, fetchImpl),
+          waitForHttp(`${baseUrl}/api/health`, 45_000, fetchImpl),
         ]);
-        serverReady = bOk && fOk;
+        serverReady = bOk && fOk && pOk;
         if (!serverReady) {
           issues.push({ source_ref: 'nightmart:isolated_server', code: 'server_start_timeout' });
         }
