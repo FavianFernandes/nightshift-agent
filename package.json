@@ -1,0 +1,28 @@
+{
+  "name": "nightshift-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "test:live": "npm run build && npm start -- --live",
+    "monitor": "node dist/monitor.js",
+    "monitor:collect": "node dist/monitor.js --collection",
+    "integrate": "node dist/integrate.js",
+    "collect": "node dist/collect.js",
+    "dashboard": "npm run build && node --env-file-if-exists=.env dist/dashboard.js",
+    "monitor:live": "node --env-file-if-exists=.env dist/monitor.js --live-investigation",
+    "test:investigation:live": "npm run build && node --env-file-if-exists=.env dist/monitor.js --investigation-smoke",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "~5.9.3"
+  }
+}

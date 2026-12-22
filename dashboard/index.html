@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Shift | Reliability command center</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true">◒</span><span>Night Shift<small>RELIABILITY OPS</small></span></a>
+    <nav aria-label="Dashboard sections">
+      <span class="eyebrow">WORKSPACE</span>
+      <a href="#overview"><span aria-hidden="true">▦</span> Overview</a>
+      <a href="#incidents"><span aria-hidden="true">◇</span> Incidents</a>
+      <a href="#activity"><span aria-hidden="true">≋</span> Agent Activity</a>
+      <a href="#report"><span aria-hidden="true">▤</span> Morning report</a>
+      <a href="#friday"><span aria-hidden="true">◉</span> FRIDAY</a>
+    </nav>
+    <div class="rail-footer"><span class="dot"></span> Local workspace <small>LOCAL DATA · SYNTHETIC ACTIONS</small></div>
+  </aside>
+  <main>
+    <header class="top">
+      <div><span class="eyebrow">OPERATIONS / RUN INTELLIGENCE</span><h1>Reliability command center</h1><p>Recorded signals, decisions and evidence from your Night Shift runs.</p></div>
+      <div class="actions"><button id="refresh" type="button">↻ Refresh</button><button id="demo" type="button" disabled>Run Synthetic Demo</button></div>
+    </header>
+    <div class="run-strip"><label for="run">Recorded run</label><select id="run" disabled><option>Loading runs…</option></select><span id="scope" class="badge">Loading</span><span id="freshness" role="status">Connecting to local records…</span></div>
+    <p id="notice" class="notice" hidden></p>
+    <p id="demo-status" class="demo-status" role="status" hidden></p>
+    <section id="overview" data-view>
+      <div id="metrics" class="metrics" aria-label="Selected run metrics"></div>
+      <section id="collection-panel" class="panel signal-panel" hidden><header><span class="eyebrow">AUTHORIZED INPUTS</span><h2>Collection outcomes</h2></header><div id="collection-results"></div></section>
+      <section class="panel workflow-panel"><header><span class="eyebrow">RUN EXECUTION</span><h2>Workflow progression</h2></header><div id="workflow"></div></section>
+      <section class="panel signal-panel" aria-labelledby="regions-title"><header><span class="eyebrow">TESTED COHORTS</span><h2 id="regions-title">Regional status</h2></header>
+        <p class="subtle">Region labels are not proof of probe location. Untested regions are unknown.</p>
+        <div id="cohort-filters" class="cohort-filters" aria-label="Filter regional evidence"></div><div id="regions" aria-live="polite"></div>
+      </section>
+      <section class="panel signal-panel"><header><span class="eyebrow">OBSERVED SIGNALS</span><h2>Observation outcomes</h2></header><div id="distribution"></div></section>
+    </section>
+    <div id="incidents" class="workspace" data-view hidden>
+      <section class="panel"><header><span class="eyebrow">01 / SIGNALS</span><h2>Incidents</h2></header><div id="incident-list"></div></section>
+      <section id="details" class="panel" aria-labelledby="detail-heading"><header><span class="eyebrow">02 / EVIDENCE</span><h2 id="detail-heading">Incident detail</h2></header><div id="incident-detail"></div></section>
+    </div>
+    <section id="activity" class="panel" data-view hidden><header><span class="eyebrow">03 / EXECUTION</span><h2>Agent activity</h2></header><div id="timeline"></div><h3>Recovery history</h3><div id="recovery"></div></section>
+    <section id="report" class="panel" data-view hidden><header><span class="eyebrow">04 / HANDOVER</span><h2>Morning report</h2></header><div id="morning"></div></section>
+    <section id="friday" class="panel" data-view hidden>
+      <header><span class="eyebrow">VOICE / READ-ONLY</span><h2>FRIDAY</h2><p>Ask about the selected run. Answers cite recorded evidence and cannot dispatch actions.</p></header>
+      <p id="friday-mode" class="subtle"></p>
+      <div class="friday-grid">
+        <section class="evidence-panel"><h3>Morning briefing</h3><div id="friday-briefing" aria-live="polite"></div>
+          <div class="actions"><button type="button" id="friday-read" disabled>Read briefing aloud</button><button type="button" id="friday-stop">Stop speaking</button></div>
+        </section>
+        <section class="evidence-panel"><h3>Ask FRIDAY</h3>
+          <form id="friday-form"><label for="friday-question">Question about this run</label>
+            <textarea id="friday-question" required rows="3" maxlength="500" placeholder="Which regions were affected?"></textarea>
+            <div class="actions"><button type="submit" id="friday-ask" disabled>Ask</button><button type="button" id="friday-mic">Enable microphone &amp; dictate</button></div>
+          </form>
+          <p class="subtle">Microphone use is optional. Your browser may use its speech service to transcribe audio. Review the transcript before submitting.</p>
+          <p id="friday-status" role="status"></p>
+          <div id="friday-answer" aria-live="polite"></div><button type="button" id="friday-speak" disabled>Read answer aloud</button>
+        </section>
+      </div>
+    </section>
+    <footer>TEAM FACE_GALAXY <span>·</span> NIGHT SHIFT <span>·</span> LOCAL RECORDS ONLY</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Direct dependencies for the original engine and Phase 14B (Python 3.11).
+# The historical requirements.txt is retained as a reference.
+livekit-agents==1.8.13
+livekit-plugins-deepgram==1.8.13
+livekit-plugins-elevenlabs==1.8.13
+livekit-plugins-openai==1.8.13
+livekit-plugins-rime==1.8.13
+livekit-plugins-silero==1.8.13
+python-dotenv==1.2.4
+num2words==0.5.14
+numpy==2.4.6

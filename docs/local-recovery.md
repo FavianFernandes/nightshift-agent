@@ -1,0 +1,18 @@
+# Phase 4: local persistence and recovery
+
+[`LocalStore`](../src/store/local.ts) uses Node's built-in `node:sqlite`. It defaults to `runs/nightshift.sqlite` (ignored by Git) and also accepts an explicit database path. There are no new dependencies or changes to [`Observation`, `Cohort` or `Incident`](../src/contracts/v1.ts). SQLite may emit an experimental warning on Node 22; this was tested on Windows with Node 22.19.0.
+
+## Write and resume a step
+
+1. `startRun({ run_id, started_at })` registers the run. Reuse the same ID and original start time on restart. `readRun(run_id)` returns the run, observations, incident snapshots, evidence references and checkpoints from a single database read. Call `close()` when finished.
+2. Call `beginStep({ run_id, incident_id, step_id }, { started_at, input_ref })` before doing work. Use `null` for run-level steps and keep `step_id` stable for the logical operation, not the attempt. The resulting `operation_id` is derived from those three identity fields; it does not depend on time or process ID. Preserve `input_ref` on replay.
+3. Only `started` is permission to start new work. A `completed` result means skip the work and use the saved `output_ref` and `next_step`. A `pending` result means a start was committed without completion. Inspect the saved references and reconcile any effects before deciding what to do; the store does not rerun it for you.
+4. Call `completeStep(identity, { completed_at, output_ref, next_step }, writes)` once the result is known. It commits optional observations, incidents and evidence references together with the completion checkpoint. If a write fails, none of those writes commit and the checkpoint remains pending. Replaying the same completion receipt returns it without applying `writes` again. A different receipt for a completed operation is a conflict, not an update.
+
+Use canonical UTC timestamps (`YYYY-MM-DDTHH:mm:ss.sssZ`) and normalized v1 records. `saveBatch(run_id, writes)` supports ingestion without a completion checkpoint. Observation and evidence IDs are immutable per run: exact replays are no-ops and differing payloads under the same ID are rejected. Evidence records link sanitized references to stored observations; the store does not copy artifacts or read the references. Incident evidence IDs must refer to observations in that run. Keep using the detector's incident IDs: snapshots with newer `observed_at` replace older ones, stale snapshots cannot overwrite them, and conflicting snapshots at the same timestamp are rejected. If assembling a comparison round from multiple inputs at the same timestamp, submit the complete incident snapshot together. There is no cross-run incident correlation or automatic incident closure.
+
+## What the restart test proves
+
+`npm.cmd test` compiles and runs the offline suite. A subprocess commits a detection step and starts a follow-up, then exits with the database still open. A fresh process opens the same file, recovers the run and evidence, sees the completed detection and pending follow-up, and replays the synthetic input without creating duplicate incidents or completed operations. A separate test checks that a failed batch leaves no partial writes.
+
+This test covers local checkpoint recovery only. The [Phase 5 workflow](omega-monitoring.md) adds a separate Omega task journal and a restart test for orchestration. Neither test covers external-effect reconciliation or machine power loss. The database is intended for a local workflow runner, not as a distributed work queue, and does not provide exactly-once guarantees for external effects. Keep the file and its SQLite journal on a local disk and keep credentials and unsanitized artifacts out of the records.

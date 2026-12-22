@@ -1,0 +1,10 @@
+{
+  "regions": ["India", "Japan", "Germany"],
+  "devices": [
+    {"device": "mobile", "os": "android", "browser": "chromium"},
+    {"device": "mobile", "os": "ios", "browser": "webkit"},
+    {"device": "desktop", "os": "windows", "browser": "chromium"}
+  ],
+  "revision": "1111111111111111111111111111111111111111",
+  "timestamp": "2026-12-19T01:10:00.000Z"
+}

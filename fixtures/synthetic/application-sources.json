@@ -1,0 +1,16 @@
+{
+  "correlation_window_ms": 60000,
+  "critical_comparison_keys": ["checkout-submit"],
+  "sources": [
+    {
+      "type": "structured_log", "id": "synthetic-checkout-logs", "comparison_key": "checkout-submit",
+      "file": "application-logs.json",
+      "cohort": { "schema_version": 1, "journey": "checkout", "region": null, "device": "mobile", "os": null, "browser": "chromium", "simulated": true }
+    },
+    {
+      "type": "external_complaint", "id": "synthetic-checkout-complaints", "comparison_key": "checkout-submit",
+      "file": "application-complaints.json",
+      "cohort": { "schema_version": 1, "journey": "checkout", "region": null, "device": "mobile", "os": null, "browser": "chromium", "simulated": true }
+    }
+  ]
+}

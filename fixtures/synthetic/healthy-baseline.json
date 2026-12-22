@@ -1,0 +1,28 @@
+[
+  {
+    "schema_version": 1,
+    "observation_id": "synthetic-baseline-desktop",
+    "run_id": "synthetic-baseline",
+    "timestamp": "2026-12-19T01:00:00.000Z",
+    "source_type": "browser_journey",
+    "source_ref": "fixture:checkout-desktop",
+    "comparison_key": "checkout-submit",
+    "cohort": { "schema_version": 1, "journey": "checkout", "region": null, "device": "desktop", "os": null, "browser": "chromium", "simulated": true },
+    "result": "pass",
+    "error_code": null,
+    "raw_evidence_ref": null
+  },
+  {
+    "schema_version": 1,
+    "observation_id": "synthetic-baseline-mobile",
+    "run_id": "synthetic-baseline",
+    "timestamp": "2026-12-19T01:00:00.000Z",
+    "source_type": "browser_journey",
+    "source_ref": "fixture:checkout-mobile",
+    "comparison_key": "checkout-submit",
+    "cohort": { "schema_version": 1, "journey": "checkout", "region": null, "device": "mobile", "os": null, "browser": "chromium", "simulated": true },
+    "result": "pass",
+    "error_code": null,
+    "raw_evidence_ref": null
+  }
+]
