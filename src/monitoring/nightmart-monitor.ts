@@ -466,7 +466,7 @@ async function runPlaywrightCohortDefault(
     actual_engine: resolved.actual_engine,
     executed_project: resolved.executed_project,
     emulated: resolved.emulated,
-    detail: redactSensitiveText(proc.status === 0 ? 'ok' : `exit=${String(proc.status)}`),
+    detail: redactSensitiveText(proc.status === 0 ? 'ok' : `exit=${String(proc.status)} stderr=${(proc.stderr || proc.stdout || '').slice(0, 300)}`),
   };
 }
 
@@ -480,7 +480,7 @@ export async function collectNightMartObservations(
   const platform = options.platform ?? process.platform;
   const env = options.env ?? process.env;
   const baseDir = options.baseDirectory ?? config.target_repo;
-  const evidenceDir = options.evidenceDirectory ?? resolve('runs/nightmart-monitoring/evidence');
+  const evidenceDir = resolve(options.evidenceDirectory ?? 'runs/nightmart-monitoring/evidence');
   const persistEvidence = options.persistEvidence ?? true;
   const gitRevision =
     options.gitRevisionOverride !== undefined
