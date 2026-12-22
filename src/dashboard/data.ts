@@ -12,6 +12,7 @@ const sources = [
   ['investigation', 'live-investigation', 'incidents.sqlite', true],
   ['monitoring', 'monitoring', 'incidents.sqlite', true],
   ['recurring-collection', 'recurring-collection', 'incidents.sqlite', false],
+  ['nightmart-monitoring', 'nightmart-monitoring', 'incidents.sqlite', false],
   ['collection', 'application-monitoring', 'observations.sqlite', false],
   ['local', '', 'nightshift.sqlite', false],
 ] as const;
@@ -77,7 +78,7 @@ export function dashboardData(root: string) {
         return ids.slice(0, 30).map(({ run_id }) => {
           const { run, observations, incidents, evidence, checkpoints, receipts, collectionIssues } = runRecords(db, String(run_id));
           let omega = null;
-          try { if (synthetic || source === 'recurring-collection') omega = journal(join(base, 'omega.sqlite'), run.run_id); }
+          try { if (synthetic || source === 'recurring-collection' || source === 'nightmart-monitoring') omega = journal(join(base, 'omega.sqlite'), run.run_id); }
           catch { if (!unavailable.includes(`${source}:omega`)) unavailable.push(`${source}:omega`); }
           const simulation = synthetic || (observations.length > 0 && observations.every(o => o.cohort.simulated)) ? 'synthetic' :
             observations.some(o => o.cohort.simulated) ? 'mixed' : observations.length ? 'non-synthetic' : 'not recorded';

@@ -15,7 +15,8 @@
     "dashboard": "npm run build && node --env-file-if-exists=.env dist/dashboard.js",
     "monitor:live": "node --env-file-if-exists=.env dist/monitor.js --live-investigation",
     "test:investigation:live": "npm run build && node --env-file-if-exists=.env dist/monitor.js --investigation-smoke",
-    "test": "npm run build && node --test tests/*.test.js"
+    "test": "npm run build && node --test tests/*.test.js",
+    "monitor:nightmart": "npm run build && node --env-file-if-exists=.env dist/monitor-nightmart.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",

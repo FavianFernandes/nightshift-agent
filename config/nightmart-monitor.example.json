@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "target_repo": "D:\\nightmart-demo",
+  "server_mode": "isolated",
+  "frontend_url": "http://localhost:5173",
+  "backend_url": "http://localhost:4000",
+  "isolated_backend_port": 4101,
+  "isolated_frontend_port": 5274,
+  "isolated_db_path": "backend/data/nightmart-monitor-e2e.db",
+  "windows_webkit_fallback": true,
+  "simulated_environment": true,
+  "playwright_spec": "tests/e2e/shopping.spec.ts",
+  "playwright_timeout_ms": 60000,
+  "correlation_window_ms": 120000,
+  "critical_comparison_keys": ["nightmart_checkout_journey"],
+  "health_probes": [
+    {
+      "id": "backend_health",
+      "url": "http://localhost:4000/api/health",
+      "comparison_key": "nightmart_api_health",
+      "journey": "api_health",
+      "expected_status": 200,
+      "timeout_ms": 3000,
+      "attempts": 2,
+      "region": null
+    },
+    {
+      "id": "backend_health_checkout",
+      "url": "http://localhost:4000/api/health/checkout",
+      "comparison_key": "nightmart_health_checkout",
+      "journey": "checkout_health",
+      "expected_status": 200,
+      "timeout_ms": 3000,
+      "attempts": 2,
+      "region": null
+    },
+    {
+      "id": "frontend_root",
+      "url": "http://localhost:5173",
+      "comparison_key": "nightmart_frontend",
+      "journey": "storefront_load",
+      "expected_status": 200,
+      "timeout_ms": 3000,
+      "attempts": 2,
+      "region": null
+    }
+  ],
+  "browser_cohorts": [
+    {
+      "id": "desktop_chromium",
+      "project": "chromium",
+      "browser": "chromium",
+      "device": "Desktop_Chrome",
+      "os": "windows",
+      "region": null,
+      "simulated": true
+    },
+    {
+      "id": "mobile_safari",
+      "project": "mobile-safari",
+      "browser": "webkit",
+      "device": "iPhone_14",
+      "os": "ios",
+      "region": null,
+      "simulated": true
+    }
+  ],
+  "regional_probes": [],
+  "structured_log_file": null,
+  "log_comparison_key": "nightmart_checkout_journey"
+}
