@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/index.js",
@@ -15,7 +17,16 @@
     "dashboard": "npm run build && node --env-file-if-exists=.env dist/dashboard.js",
     "monitor:live": "node --env-file-if-exists=.env dist/monitor.js --live-investigation",
     "test:investigation:live": "npm run build && node --env-file-if-exists=.env dist/monitor.js --investigation-smoke",
-    "test": "npm run build && node --test tests/*.test.js"
+    "test": "npm run build && node --test tests/*.test.js",
+    "monitor:nightmart": "npm run build && node --env-file-if-exists=.env dist/monitor-nightmart.js",
+    "integrate:nightmart": "npm run build && node --env-file-if-exists=.env dist/integrate-nightmart.js",
+    "verify:nightmart": "npm run build && node --env-file-if-exists=.env dist/verify-nightmart.js",
+    "recovery:demo": "npm run build && node --env-file-if-exists=.env dist/recovery-demo.js",
+    "nightshift:preflight": "npm run build && node --env-file-if-exists=.env dist/nightshift-runner.js preflight",
+    "nightshift:start": "npm run build && node --env-file-if-exists=.env dist/nightshift-runner.js start",
+    "nightshift:resume": "npm run build && node --env-file-if-exists=.env dist/nightshift-runner.js resume",
+    "nightshift:status": "node dist/nightshift-runner.js status",
+    "nightshift:report": "node dist/nightshift-runner.js report"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",

@@ -1,0 +1,19 @@
+{
+  "workflow_id": "rec-live-01",
+  "run_id": "rec-live-01:1",
+  "started_at": "2026-12-22T21:07:36.860Z",
+  "finished_at": "2026-12-22T21:07:36.863Z",
+  "directory": "runs/recovery-demo",
+  "step_state": "pending",
+  "events": [
+    {
+      "at": "2026-12-22T21:07:36.862Z",
+      "workflow_id": "rec-live-01",
+      "run_id": "rec-live-01:1",
+      "phase": "reconciled_from_sqlite",
+      "after_pid": 17404,
+      "disposition": "pending",
+      "skipped_resubmission": true
+    }
+  ]
+}
